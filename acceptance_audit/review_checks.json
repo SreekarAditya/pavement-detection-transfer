@@ -1,0 +1,35 @@
+{
+ "betting_vs_scalar_max_abs_diff": 0.0,
+ "block_accept_at_r0_rate": 0.0,
+ "wilson_diff": 0.0,
+ "wilson_images_used": 800,
+ "cluster_singleton_vs_binomial_se_diff": 3.469446951953614e-18,
+ "decision_record_json_ok": true,
+ "record_outcome": "accept",
+ "looks_ecuador": [
+  65,
+  130,
+  194,
+  259
+ ],
+ "looks_beijing": [
+  400,
+  800,
+  1200,
+  1599
+ ],
+ "nrdd2024_georgia": {
+  "cal_images": 409,
+  "heldout_images": 386,
+  "overlap": 0,
+  "labelled_not_in_pool": 0,
+  "pool": 798
+ },
+ "nrdd2024_turkiye": {
+  "cal_images": 1983,
+  "heldout_images": 1525,
+  "overlap": 0,
+  "labelled_not_in_pool": 0,
+  "pool": 3509
+ }
+}
