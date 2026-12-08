@@ -1,0 +1,116 @@
+year,title,doi,code
+2019,Measuring rutting dimension and lateral position using 3D line scanning laser and inertial measuring unit,https://doi.org/10.1016/j.autcon.2019.103056,sensing_or_system
+2019,Pavement performance monitoring and anomaly recognition based on crowdsourcing spatiotemporal data,https://doi.org/10.1016/j.autcon.2019.102882,sensing_or_system
+2019,Road roughness measurement using a cost-effective sensor-based monitoring system,https://doi.org/10.1016/j.autcon.2019.04.007,sensing_or_system
+2019,Segment-based pavement crack quantification,https://doi.org/10.1016/j.autcon.2019.04.014,model
+2020,An approach for the automated extraction of road surface distress from a UAV-derived point cloud,https://doi.org/10.1016/j.autcon.2020.103475,model
+2020,An integrated approach to automatic pixel-level crack detection and quantification of asphalt pavement,https://doi.org/10.1016/j.autcon.2020.103176,model
+2020,Automatic detection of moisture damages in asphalt pavements from GPR data with deep CNN and IRS method,https://doi.org/10.1016/j.autcon.2020.103119,sensing_or_system
+2020,Automatic detection of stone pavement's pattern based on UAV photogrammetry,https://doi.org/10.1016/j.autcon.2020.103477,model
+2020,Concrete roadway crack segmentation using encoder-decoder networks with range images,https://doi.org/10.1016/j.autcon.2020.103403,model
+2020,Deep learning-based roadway crack classification using laser-scanned range images: A comparative study on hyperparameter selection,https://doi.org/10.1016/j.autcon.2020.103171,evaluation_of_methods
+2020,Low-cost infrared-based pavement roughness data acquisition for low volume roads,https://doi.org/10.1016/j.autcon.2020.103363,sensing_or_system
+2021,Automated pixel-level pavement distress detection based on stereo vision and deep learning,https://doi.org/10.1016/j.autcon.2021.103788,sensing_or_system
+2021,Deep learning-based road damage detection and classification for multiple countries,https://doi.org/10.1016/j.autcon.2021.103935,transfer_adaptation
+2021,Pavement distress detection using convolutional neural networks with images captured via UAV,https://doi.org/10.1016/j.autcon.2021.103991,model
+2021,Road surface damage detection based on hierarchical architecture using lightweight auto-encoder network,https://doi.org/10.1016/j.autcon.2021.103833,model
+2022,Asphalt pavement fatigue crack severity classification by infrared thermography and deep learning,https://doi.org/10.1016/j.autcon.2022.104575,sensing_or_system
+2022,Automated asphalt pavement damage rate detection based on optimized GA-CNN,https://doi.org/10.1016/j.autcon.2022.104180,model
+2022,Automated method for airfield pavement condition index evaluations,https://doi.org/10.1016/j.autcon.2022.104408,decision_or_management
+2022,Automatic damage segmentation in pavement videos by fusing similar feature extraction siamese network (SFE-SNet) and pavement damage segmentation capsule network (PDS-CapsNet),https://doi.org/10.1016/j.autcon.2022.104537,model
+2022,Automatic intelligent recognition of pavement distresses with limited dataset using generative adversarial networks,https://doi.org/10.1016/j.autcon.2022.104674,data
+2022,Automatic mileage positioning for road inspection using binocular stereo vision system and global navigation satellite system,https://doi.org/10.1016/j.autcon.2022.104705,sensing_or_system
+2022,Automatic pixel-level detection of vertical cracks in asphalt pavement based on GPR investigation and improved mask R-CNN,https://doi.org/10.1016/j.autcon.2022.104689,sensing_or_system
+2022,Automatic recognition of pavement cracks from combined GPR B-scan and C-scan images using multiscale feature fusion deep neural networks,https://doi.org/10.1016/j.autcon.2022.104698,sensing_or_system
+2022,Autonomous condition monitoring-based pavement management system,https://doi.org/10.1016/j.autcon.2022.104222,decision_or_management
+2022,Calibration of UAV flight parameters for pavement pothole detection using orthogonal arrays,https://doi.org/10.1016/j.autcon.2022.104545,sensing_or_system
+2022,Deep learning and infrared thermography for asphalt pavement crack severity classification,https://doi.org/10.1016/j.autcon.2022.104383,sensing_or_system
+2022,Deep learning for estimating pavement roughness using synthetic aperture radar data,https://doi.org/10.1016/j.autcon.2022.104504,sensing_or_system
+2022,Deep learning-based pavement subsurface distress detection via ground penetrating radar data,https://doi.org/10.1016/j.autcon.2022.104516,sensing_or_system
+2022,Full field-of-view pavement stereo reconstruction under dynamic traffic conditions: Incorporating height-adaptive vehicle detection and multi-view occlusion optimization,https://doi.org/10.1016/j.autcon.2022.104615,sensing_or_system
+2022,Machine learning algorithms for monitoring pavement performance,https://doi.org/10.1016/j.autcon.2022.104309,model
+2022,Machine learning for developing a pavement condition index,https://doi.org/10.1016/j.autcon.2022.104296,decision_or_management
+2022,Machine learning techniques for pavement condition evaluation,https://doi.org/10.1016/j.autcon.2022.104190,review
+2022,Multi-scale feature fusion network for pixel-level pavement distress detection,https://doi.org/10.1016/j.autcon.2022.104436,model
+2022,Optimization and sensitivity analysis of existing deep learning models for pavement surface monitoring using low-quality images,https://doi.org/10.1016/j.autcon.2022.104332,evaluation_of_methods
+2022,Pavement anomaly detection based on transformer and self-supervised learning,https://doi.org/10.1016/j.autcon.2022.104544,model
+2022,Pavement crack detection based on transformer network,https://doi.org/10.1016/j.autcon.2022.104646,model
+2022,Pavement roughness index estimation and anomaly detection using smartphones,https://doi.org/10.1016/j.autcon.2022.104409,review
+2022,Recent computer vision applications for pavement distress and condition assessment,https://doi.org/10.1016/j.autcon.2022.104664,review
+2022,Road damage detection using UAV images based on multi-level attention mechanism,https://doi.org/10.1016/j.autcon.2022.104613,model
+2022,Road damage detection using super-resolution and semi-supervised learning with generative adversarial network,https://doi.org/10.1016/j.autcon.2022.104139,data
+2022,Road defect detection from on-board cameras with scarce and cross-domain data,https://doi.org/10.1016/j.autcon.2022.104628,transfer_adaptation
+2022,Roughness and condition prediction models for airfield pavements using digital image processing,https://doi.org/10.1016/j.autcon.2022.104325,model
+2022,Vision transformer-based autonomous crack detection on asphalt and concrete surfaces,https://doi.org/10.1016/j.autcon.2022.104316,model
+2023,Advances in automatic identification of road subsurface distress using ground penetrating radar: State of the art and future trends,https://doi.org/10.1016/j.autcon.2023.105185,review
+2023,Airfield concrete pavement joint detection network based on dual-modal feature fusion,https://doi.org/10.1016/j.autcon.2023.104868,model
+2023,Asymmetric dual-decoder-U-Net for pavement crack semantic segmentation,https://doi.org/10.1016/j.autcon.2023.105138,model
+2023,Automated detection of through-cracks in pavement using three-instantaneous attributes fusion and Swin Transformer network,https://doi.org/10.1016/j.autcon.2023.105179,model
+2023,CNN-based pavement defects detection using grey and depth images,https://doi.org/10.1016/j.autcon.2023.105192,model
+2023,"Comparison of histogram-based gradient boosting classification machine, random Forest, and deep convolutional neural network for pavement raveling severity classification",https://doi.org/10.1016/j.autcon.2023.104767,evaluation_of_methods
+2023,Deep learning augmented infrared thermography for unmanned aerial vehicles structural health monitoring of roadways,https://doi.org/10.1016/j.autcon.2023.104784,sensing_or_system
+2023,Deep learning framework for intelligent pavement condition rating: A direct classification approach for regional and local roads,https://doi.org/10.1016/j.autcon.2023.104945,decision_or_management
+2023,Dual-path network combining CNN and transformer for pavement crack segmentation,https://doi.org/10.1016/j.autcon.2023.105217,model
+2023,Lightweight convolutional neural network driven by small data for asphalt pavement crack segmentation,https://doi.org/10.1016/j.autcon.2023.105214,data
+2023,Measurement of three-dimensional pavement morphology using binocular reconstruction improved by second-order fusion algorithm,https://doi.org/10.1016/j.autcon.2023.105152,sensing_or_system
+2023,Modeling automatic pavement crack object detection and pixel-level segmentation,https://doi.org/10.1016/j.autcon.2023.104840,model
+2023,One-stage 3D profile-based pavement crack detection and quantification,https://doi.org/10.1016/j.autcon.2023.104946,model
+2023,Real-time instance-level detection of asphalt pavement distress combining space-to-depth (SPD) YOLO and omni-scale network (OSNet),https://doi.org/10.1016/j.autcon.2023.105062,model
+2023,UAV-based road crack object-detection algorithm,https://doi.org/10.1016/j.autcon.2023.105014,model
+2024,A data-centric strategy to improve performance of automatic pavement defects detection,https://doi.org/10.1016/j.autcon.2024.105334,data
+2024,Automated pavement detection and artificial intelligence pavement image data processing technology,https://doi.org/10.1016/j.autcon.2024.105797,review
+2024,CNN-based network with multi-scale context feature and attention mechanism for automatic pavement crack segmentation,https://doi.org/10.1016/j.autcon.2024.105482,model
+2024,CrackDiffusion: A two-stage semantic segmentation framework for pavement crack combining unsupervised and supervised processes,https://doi.org/10.1016/j.autcon.2024.105332,model
+2024,Deep learning-based intelligent detection of pavement distress,https://doi.org/10.1016/j.autcon.2024.105772,review
+2024,Deployment strategies for lightweight pavement defect detection using deep learning and inverse perspective mapping,https://doi.org/10.1016/j.autcon.2024.105682,sensing_or_system
+2024,Development of nomograms for the prediction of inherent geometric defects in stone block pavements,https://doi.org/10.1016/j.autcon.2024.105289,model
+2024,Dual-encoder network for pavement concrete crack segmentation with multi-stage supervision,https://doi.org/10.1016/j.autcon.2024.105884,model
+2024,Evaluation and optimisation of pre-trained CNN models for asphalt pavement crack detection and classification,https://doi.org/10.1016/j.autcon.2024.105297,evaluation_of_methods
+2024,Image-based severity analysis of Asphalt pavement bleeding using a metaheuristic-boosted fuzzy classifier,https://doi.org/10.1016/j.autcon.2024.105655,model
+2024,Lightweight pruning model for road distress detection using unmanned aerial vehicles,https://doi.org/10.1016/j.autcon.2024.105789,model
+2024,Multiple-type distress detection in asphalt concrete pavement using infrared thermography and deep learning,https://doi.org/10.1016/j.autcon.2024.105355,sensing_or_system
+2024,Network for robust and high-accuracy pavement crack segmentation,https://doi.org/10.1016/j.autcon.2024.105375,model
+2024,Pavement crack instance segmentation using YOLOv7-WMF with connected feature fusion,https://doi.org/10.1016/j.autcon.2024.105331,model
+2024,Road pavement health monitoring system using smartphone sensing with a two-stage machine learning model,https://doi.org/10.1016/j.autcon.2024.105664,sensing_or_system
+2024,Rutting extraction from vehicle-borne laser point clouds,https://doi.org/10.1016/j.autcon.2024.105853,sensing_or_system
+2024,Rutting measurement in asphalt pavements,https://doi.org/10.1016/j.autcon.2024.105358,model
+2024,Segment-to-track for pavement crack with light-weight neural network on unmanned wheeled robot,https://doi.org/10.1016/j.autcon.2024.105346,sensing_or_system
+2024,Self-adaptive 2D 3D image fusion for automated pixel-level pavement crack detection,https://doi.org/10.1016/j.autcon.2024.105756,model
+2025,Advances in smart technologies and materials for automated asphalt pavement inspection: Toward transport infrastructure digitalisation,https://doi.org/10.1016/j.autcon.2025.106523,review
+2025,Automated measurement of asphalt pavement rut depth using smartphone imaging,https://doi.org/10.1016/j.autcon.2025.106124,sensing_or_system
+2025,Bridging cross-domain and cross-resolution gaps for UAV-based pavement crack segmentation,https://doi.org/10.1016/j.autcon.2025.106141,transfer_adaptation
+2025,"Cascaded deep learning framework for pavement crack detection, segmentation, and location-aware feature extraction",https://doi.org/10.1016/j.autcon.2025.106489,model
+2025,Core pixel activation: Improved road crack detector with multi-task training,https://doi.org/10.1016/j.autcon.2025.106306,model
+2025,Data-augmented explainable AI for pavement roughness prediction,https://doi.org/10.1016/j.autcon.2025.106307,model
+2025,Efficient instance segmentation framework for UAV-based pavement distress detection,https://doi.org/10.1016/j.autcon.2025.106195,model
+2025,Embedded framework for low-cost pavement condition evaluation using microcontroller and single-board computer platforms,https://doi.org/10.1016/j.autcon.2025.106442,sensing_or_system
+2025,Extraction of rutting features in asphalt pavements using airborne laser scanning,https://doi.org/10.1016/j.autcon.2025.106646,sensing_or_system
+2025,Generative adversarial network for real-time identification and pixel-level annotation of highway pavement distresses,https://doi.org/10.1016/j.autcon.2025.106122,data
+2025,Graph-based change detection of pavement cracks,https://doi.org/10.1016/j.autcon.2025.106110,model
+2025,Low-cost pavement roughness evaluation using Inertial Measurement Unit (IMU)-Pulsed Coherent Radar (PCR) sensor fusion,https://doi.org/10.1016/j.autcon.2025.106713,sensing_or_system
+2025,Modeling heterogeneous spatiotemporal pavement data for condition prediction and preventive maintenance in digital twin-enabled highway management,https://doi.org/10.1016/j.autcon.2025.106134,decision_or_management
+2025,Multi-domain transfer generation of cavity defect data in asphalt pavements using 3D GPR and 3D forward modeling,https://doi.org/10.1016/j.autcon.2025.106345,transfer_adaptation
+2025,Quadruped robot-enabled framework for intelligent sidewalk condition monitoring,https://doi.org/10.1016/j.autcon.2025.106600,sensing_or_system
+2025,Real-time stereo reconstruction and geometric quantification of pavement distress with a variable-baseline platform,https://doi.org/10.1016/j.autcon.2025.106743,sensing_or_system
+2025,Regional graph-based pavement condition data quality assessment in support of trustworthy highway infrastructure digital twins,https://doi.org/10.1016/j.autcon.2025.106603,data_quality
+2025,Scalable road infrastructure monitoring using embedded fiber Bragg grating sensors based on wavelet scattering-long short-term memory autoencoder,https://doi.org/10.1016/j.autcon.2025.106724,sensing_or_system
+2025,Statistical characterization and attenuation of vibration effect for continuous asphalt pavement survey using ground-penetrating radar,https://doi.org/10.1016/j.autcon.2025.106057,sensing_or_system
+2025,Topology-informed deep learning for pavement crack detection: Preserving consistent crack structure and connectivity,https://doi.org/10.1016/j.autcon.2025.106120,model
+2025,Unsupervised pavement rutting detection using structured light and area-based deep learning,https://doi.org/10.1016/j.autcon.2025.106235,sensing_or_system
+2025,Vision-enhanced multi-modal learning framework for non-destructive pavement damage detection,https://doi.org/10.1016/j.autcon.2025.106389,model
+2025,Visualization of pavement structural cracks using a 3D embedding residual attention U-net for GPR data,https://doi.org/10.1016/j.autcon.2025.106647,sensing_or_system
+2026,Agentic multimodal framework for autonomous pavement crack detection and visual severity characterization,https://doi.org/10.1016/j.autcon.2026.107116,model
+2026,Asphalt crack segmentation using 3D image processing and computer vision,https://doi.org/10.1016/j.autcon.2026.106939,model
+2026,Automated pavement condition rating for cycle routes and greenways using deep learning,https://doi.org/10.1016/j.autcon.2026.107210,decision_or_management
+2026,Consistency-guided model-contrastive federated learning for scalable road damage detection,https://doi.org/10.1016/j.autcon.2026.107140,transfer_adaptation
+2026,"Evolution of automated crack, pothole, and roughness detection and assessment for flexible pavements: state-of-the-art review",https://doi.org/10.1016/j.autcon.2026.107167,review
+2026,From pavement distress pixels to specification-constrained assessment across materials using multi-source imagery,https://doi.org/10.1016/j.autcon.2026.107367,decision_or_management
+2026,Full-view digital pavement reconstruction for practical traffic scenarios through altitude-robust vehicle detection and traffic-adaptive optimization,https://doi.org/10.1016/j.autcon.2026.106893,model
+2026,Graph-based synthetic crack generation via Dijkstra path tracing for concrete and pavement crack segmentation,https://doi.org/10.1016/j.autcon.2026.107122,data
+2026,Hierarchical fusion network for joint segmentation and VQA in road pavement inspection,https://doi.org/10.1016/j.autcon.2026.106829,model
+2026,Multimodal large language model-driven framework for road crack assessment,https://doi.org/10.1016/j.autcon.2026.106872,model
+2026,Multisource road defect dataset featuring brick pavement and multi-perspective views for intelligent detection,https://doi.org/10.1016/j.autcon.2026.106874,data
+2026,Pavement crack analysis and detection: A system-oriented survey and unified taxonomy,https://doi.org/10.1016/j.autcon.2026.107375,review
+2026,Physics-informed diffusion for visible-to-infrared domain translation of pavement crack images,https://doi.org/10.1016/j.autcon.2026.106780,transfer_adaptation
+2026,"Real-time robotic teleoperation for pavement pothole segmentation, quantification, and localization using multimodal sensing and efficient multi-scale attention-enhanced edge deep learning",https://doi.org/10.1016/j.autcon.2026.106806,sensing_or_system
+2026,Road surface defect inspection via robotic calibration and geometric projection-based annotation propagation,https://doi.org/10.1016/j.autcon.2026.107185,data

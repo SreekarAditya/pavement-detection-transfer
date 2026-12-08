@@ -8,7 +8,7 @@ probability proportional to size, accept test only), planning.csv (uncapped audi
 baselines.csv (fixed-sample rules on the same cells), checks.json (exact binomial checks)."""
 import sys, os, glob, json, numpy as np, pandas as pd
 from multiprocessing import Pool
-from audit_core import run_audits, cell_seed, look_points, exact_check, min_orders_for_power, log_wealth
+from audit_core import run_audits, cell_seed, look_points, exact_check, min_orders_for_power, log_wealth, exact_r0
 import baselines as BL
 T = int(sys.argv[4]) if __name__ == "__main__" and len(sys.argv) > 4 else 2000
 OFFS = (-0.15, -0.10, -0.05, -0.02, 0.02, 0.05, 0.10, 0.15)
@@ -31,9 +31,11 @@ def summarize(base, out, R, r0, N):
     return row
 
 
-def block_accept(m, ref, block, r0, rng, B=50.0, clip=0.75, alpha=0.05, look=0.05, cap=0.20):
+def block_accept(m, ref, block, r0, rng, B=50.0, clip=0.75, alpha=0.05, look=0.05, cap=0.20, exact=True):
     """Sensitivity: blocks drawn without replacement with probability proportional to image count (ALPHA Section 4.2);
-    accept test only; looks at completed 5% increments of images; cap 20%."""
+    accept test only; looks at completed 5% increments of images; cap 20%.
+    v1.1: the null's certainty (drawn total above the null total) and K = 0 are decided in exact integers, as in
+    audit_core.log_wealth; v1 rejected at K = 0 and compared floats."""
     ids, inv = np.unique(block, return_inverse=True)
     nb = np.bincount(inv).astype(float); Mb = np.bincount(inv, weights=m); Rb = np.bincount(inv, weights=ref)
     N = nb.sum(); K = len(nb)
@@ -41,17 +43,29 @@ def block_accept(m, ref, block, r0, rng, B=50.0, clip=0.75, alpha=0.05, look=0.0
     cumn = np.cumsum(nb[order], 1); maxd = int((cumn <= cap * N + 1e-9).sum(1).max())
     order, cumn = order[:, :maxd], cumn[:, :maxd]
     A = Mb[order] - r0 * Rb[order] + r0 * B * nb[order]; X = A / nb[order]
+    if exact:
+        p, q = exact_r0(r0); Bi = int(round(B))
+        Ai = (q * Mb.astype(np.int64) - p * Rb.astype(np.int64) + p * Bi * nb.astype(np.int64))[order]
+        null_i = p * Bi * int(N); Si = np.zeros(T, np.int64)
     lw = np.zeros(T); S = np.zeros(T); nrem = np.full(T, N); sx = np.zeros(T); sxx = np.zeros(T); cnt = np.zeros(T)
     dec = np.zeros(T, bool); nxt = np.full(T, look * N)
     for i in range(maxd):
-        mu = (r0 * B * N - S) / nrem
+        if exact:
+            Kint = null_i - Si
+            mu = Kint / (q * nrem); certain = Kint < 0; zero = Kint == 0
+        else:
+            mu = (r0 * B * N - S) / nrem; certain = mu <= 0; zero = np.zeros(T, bool)
         mhat = (sx + mu) / (cnt + 1)
         vhat = np.where(cnt > 1, (sxx - sx**2 / np.maximum(cnt, 1)) / np.maximum(cnt - 1, 1), (B / 4) ** 2)
         d = mhat - mu; lam = np.clip(d / (vhat + d**2 + 1e-12), 0, clip / np.maximum(mu, 1e-12))
+        lam = np.where(zero, 0.0, lam)
         with np.errstate(invalid="ignore", divide="ignore"):
-            inc = np.where(mu <= 0, np.inf, np.log1p(lam * (X[:, i] - mu)))
+            inc = np.where(certain, np.inf, np.where(zero, 0.0, np.log1p(lam * (X[:, i] - mu))))
         lw = np.where(dec, lw, lw + inc)
         S += A[:, i]; nrem -= nb[order[:, i]]; sx += X[:, i]; sxx += X[:, i] ** 2; cnt += 1
+        if exact:
+            Si += Ai[:, i]
+            lw = np.where(~dec & (null_i - Si < 0), np.inf, lw)
         at_look = (cumn[:, i] >= nxt - 1e-9) & (cumn[:, i] <= cap * N + 1e-9)   # looks only within the cap
         hit = ~dec & at_look & (lw >= np.log(1 / alpha)); dec |= hit
         nxt = np.where(at_look, (np.floor(cumn[:, i] / (look * N) + 1e-9) + 1) * look * N, nxt)
@@ -82,7 +96,7 @@ def one_table(path):
         plan.append(summarize(dict(base, analysis="uncapped"), run_audits(m, ref, r0, full, cap=None), R, r0, N))
     # fixed-sample baselines: statistics per order are independent of r0
     ag15 = BL.agency_rule(m, ref, full, 0.15); ag20 = BL.agency_rule(m, ref, full, 0.20)
-    M_BOX = 400 if (coll == "ird" and cs == "four") else 800      # as in the submitted rule (ADVEI-D-26-13540)
+    M_BOX = 400 if (coll == "ird" and cs == "four") else 800      # fixed-size block-interval rule: 800 boxes, 400 where the network has too few
     wl, wl_n, wl_ok = BL.wilson_800(m, ref, full, boxes=M_BOX)
     cr15 = BL.cluster_robust(m, ref, block, full, 0.15); cr20 = BL.cluster_robust(m, ref, block, full, 0.20)
     sb, sb_n = BL.submitted_block_800(m, ref, block, np.random.default_rng(cell_seed(det, coll, cs, "submitted")), T, boxes=M_BOX)

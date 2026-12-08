@@ -1,0 +1,69 @@
+{
+ "boundary_accept_v1": {
+  "N": 80,
+  "true_recall": 0.0125,
+  "r0": 0.0125,
+  "outcomes": {
+   "accept": 15,
+   "adapt_early": 0,
+   "adapt_cap": 65,
+   "invalid": 0
+  },
+  "wrong_accept_probability": 0.1875
+ },
+ "boundary_accept_v1_1": {
+  "N": 80,
+  "true_recall": 0.0125,
+  "r0": 0.0125,
+  "outcomes": {
+   "accept": 0,
+   "adapt_early": 0,
+   "adapt_cap": 80,
+   "invalid": 0
+  },
+  "wrong_accept_probability": 0.0
+ },
+ "boundary_adapt_v1": {
+  "N": 80,
+  "true_recall": 0.9875,
+  "r0": 0.9875,
+  "outcomes": {
+   "accept": 0,
+   "adapt_early": 16,
+   "adapt_cap": 64,
+   "invalid": 0
+  },
+  "wrong_early_adapt_probability": 0.2
+ },
+ "boundary_adapt_v1_1": {
+  "N": 80,
+  "true_recall": 0.9875,
+  "r0": 0.9875,
+  "outcomes": {
+   "accept": 0,
+   "adapt_early": 0,
+   "adapt_cap": 80,
+   "invalid": 0
+  },
+  "wrong_early_adapt_probability": 0.0
+ },
+ "fraction_reference": {
+  "cases": 431,
+  "by_kind": {
+   "random": 200,
+   "at_r0": 120,
+   "one_box_below": 111
+  },
+  "flag_mismatches": 0,
+  "max_abs_finite_log_wealth_diff": 0.0
+ },
+ "off_grid_requirements_refused": true,
+ "v1_off_grid_hair_above_recall": {
+  "N": 80,
+  "r0": "0.012500000000000002",
+  "true_recall": 0.0125,
+  "v1_accepts": 0,
+  "wrong_accept_probability": 0.0
+ },
+ "pass": true
+}

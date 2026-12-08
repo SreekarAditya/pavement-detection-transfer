@@ -6,7 +6,7 @@ All accept if the stated statistic reaches r0; 'wrong acceptance' = accept while
                          accept if the one-sided 95% Wilson lower bound >= r0.
   submitted_block_800  : blocks (similarity blocks, s2/g4/blocks.csv) in random order until >= 800 reference boxes;
                          ratio estimate with block-clustered linearization variance; accept if the one-sided 95%
-                         lower bound >= r0 (the rule submitted in ADVEI-D-26-13540).
+                         lower bound >= r0 (a fixed-size block-interval rule; 400 boxes for Baghdad, four classes).
   cluster_robust(share): simple random sample of share*N images; ratio estimate with cluster-robust (sandwich, by
                          block) variance (Hong, Lim, Bae 2026, arXiv 2606.03656); accept if the one-sided 95% lower
                          bound >= r0.

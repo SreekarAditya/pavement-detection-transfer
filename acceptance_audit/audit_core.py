@@ -1,4 +1,6 @@
-"""Sequential acceptance audit of a pavement distress detector on a finite road network (frozen version).
+"""Sequential acceptance audit of a pavement distress detector on a finite road network (version 1.1).
+
+v1.1 corrects the boundary handling of v1 (tag acceptance-audit-freeze-v1): see log_wealth. Nothing else changes.
 
 Population: every image of the network. Quantity: recall at the label-free operating threshold, i.e. matched
 reference boxes / reference boxes over all images (one-to-one, same class, intersection over union >= 0.5; locked
@@ -46,18 +48,50 @@ def look_points(N, look=LOOK, cap=CAP):
     return pts
 
 
-def log_wealth(X, null_total, N, B, clip=CLIP):
-    """Betting supermartingale for H0: mean of the N-image population = null_total / N (sampling without
+def exact_r0(r0, scale=10000):
+    """Requirement as an exact fraction p/scale. Every requirement in the evaluation has at most four decimals
+    (hardest-case levels are rounded to 4 decimals; sweep and R 85 levels have 2), so p is an integer. v1.1."""
+    p = round(float(r0) * scale)
+    if abs(p / scale - float(r0)) > 1e-12:
+        raise ValueError(f"r0={r0!r} is not a multiple of 1/{scale}")
+    return int(p), int(scale)
+
+
+def log_wealth(X, null_total, N, B, clip=CLIP, Xint=None, null_int=None, scale=1):
+    """Betting supermartingale for H0: mean of the N-image population <= null_total / N (sampling without
     replacement). X: (orders, draws) scores in [0, B]. Returns log wealth after each draw, shape (orders, draws).
     Bet: predictable plug-in; mean estimate shrunk toward the current null mean by one pseudo-draw; variance from
     the sample (B/4)^2 before two draws); lambda = d / (v + d^2), clipped to [0, clip / mu] so every wealth
-    factor is >= 1 - clip. Null mean of the remaining images <= 0: null false for certain (wealth -> +inf);
-    >= B: the test cannot reject (wealth -> -inf)."""
+    factor is >= 1 - clip.
+
+    Boundary handling (v1.1; corrects v1). Let K be the null total minus the drawn total.
+      K < 0           : the drawn images alone exceed the null total, so the null is false for certain (+inf).
+      K = 0           : the null is still possible (every remaining image would have to score 0); a drawn score of
+                        0 leaves the wealth unchanged, a positive one makes K < 0. v1 treated K = 0 as certain
+                        rejection, which can reject a true null.
+      K >= B * nrem   : every remaining score is consistent with the null, so the test cannot reject (-inf).
+    With Xint (integer scores times `scale`) and null_int (integer null total times `scale`), K and these three
+    comparisons are evaluated in exact integer arithmetic; the float path keeps v1's comparisons for reference
+    only. The bet itself uses floats; it is predictable and nonnegative whatever its rounding."""
     T, D = X.shape
+    exact = Xint is not None
     out = np.empty((T, D)); lw = np.zeros(T); S = np.zeros(T); sxx = np.zeros(T)
+    if exact:
+        Xint = np.asarray(Xint, dtype=np.int64); Si = np.zeros(T, dtype=np.int64)
+        null_int = int(null_int); Bint = int(round(B * scale))
     for i in range(D):
         nrem = N - i
-        mu = (null_total - S) / nrem
+        if exact:
+            K = null_int - Si                          # exact, in units of 1/scale
+            mu = K / (scale * nrem)
+            certain = K < 0
+            zero = K == 0
+            cannot = K >= Bint * nrem
+        else:
+            mu = (null_total - S) / nrem
+            certain = mu <= 0                          # v1 behaviour (kept only for comparison)
+            zero = np.zeros(T, bool)
+            cannot = mu >= B
         mhat = (S + mu) / (i + 1)
         if i > 1:
             vhat = (sxx - S**2 / i) / (i - 1)
@@ -65,15 +99,20 @@ def log_wealth(X, null_total, N, B, clip=CLIP):
             vhat = np.full(T, (B / 4.0) ** 2)
         d = mhat - mu
         lam = np.clip(d / (vhat + d**2 + 1e-12), 0.0, clip / np.maximum(mu, 1e-12))
+        lam = np.where(zero, 0.0, lam)                 # K = 0: no bet; a positive draw is caught below as K < 0
         x = X[:, i]
         with np.errstate(divide="ignore", invalid="ignore"):
             inc = np.log1p(lam * (x - mu))
-        inc = np.where(mu <= 0, np.inf, inc)
-        inc = np.where(mu >= B, -np.inf, inc)
+        inc = np.where(zero, 0.0, inc)
+        inc = np.where(certain, np.inf, inc)
+        inc = np.where(cannot & ~certain, -np.inf, inc)
         lw = np.where(np.isposinf(lw) | np.isneginf(lw), lw, lw + inc)
         S += x; sxx += x * x
-        # the drawn images alone already exceed the null total: the null is false for certain
-        lw = np.where(null_total - S < 0, np.inf, lw)
+        if exact:
+            Si += Xint[:, i]
+            lw = np.where((null_int - Si < 0) & ~np.isneginf(lw), np.inf, lw)
+        else:
+            lw = np.where(null_total - S < 0, np.inf, lw)
         out[:, i] = lw
     return out
 
@@ -97,7 +136,8 @@ def perturb(M, R, rng, kind=None, q=0.0):
     return M2, M2 + U2
 
 
-def run_audits(m, ref, r0, orders, B=B_DEFAULT, alpha=ALPHA, look=LOOK, cap=CAP, noise=None, rng=None, clip=CLIP):
+def run_audits(m, ref, r0, orders, B=B_DEFAULT, alpha=ALPHA, look=LOOK, cap=CAP, noise=None, rng=None, clip=CLIP,
+               exact=True):
     """Run the audit for every sampling order. m, ref: per-image matched and reference counts (population, length N).
     orders: (T, D) image indices without replacement, D >= last look. Returns dict of arrays per order:
     outcome (str), images (labeled images at the decision), wealth_accept / wealth_adapt at each look."""
@@ -112,8 +152,17 @@ def run_audits(m, ref, r0, orders, B=B_DEFAULT, alpha=ALPHA, look=LOOK, cap=CAP,
     Rc = np.minimum(R, B)                         # values beyond the stop point are never used
     A = M - r0 * Rc + r0 * B
     A = np.clip(A, 0.0, B)
-    La = log_wealth(A, r0 * B * N, N, B, clip)
-    Lb = log_wealth(B - A, (1 - r0) * B * N, N, B, clip)
+    if exact:                                     # v1.1: certainty and cannot-reject decided in integers
+        p, q = exact_r0(r0); Bi = int(round(B))
+        if Bi != B:
+            raise ValueError("B must be an integer")
+        Ai = q * np.asarray(M, np.int64) - p * np.asarray(Rc, np.int64) + p * Bi   # q * a, exact
+        Ai = np.clip(Ai, 0, q * Bi)              # as A above; only images past an 'invalid' stop can leave [0, q B]
+        La = log_wealth(A, r0 * B * N, N, B, clip, Xint=Ai, null_int=p * Bi * N, scale=q)
+        Lb = log_wealth(B - A, (1 - r0) * B * N, N, B, clip, Xint=q * Bi - Ai, null_int=(q - p) * Bi * N, scale=q)
+    else:
+        La = log_wealth(A, r0 * B * N, N, B, clip)
+        Lb = log_wealth(B - A, (1 - r0) * B * N, N, B, clip)
     thr = np.log(1.0 / alpha)
     outcome = np.full(T, "adapt_cap" if cap is not None else "undecided_uncapped", dtype=object)
     images = np.full(T, float(pts[-1])); done = np.zeros(T, bool)
