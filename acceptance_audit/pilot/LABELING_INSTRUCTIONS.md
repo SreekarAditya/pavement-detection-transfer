@@ -10,7 +10,7 @@ Draw a box around every **crack** in the road surface. Cracks are the three crac
 - **Transverse crack** (D10): a linear crack running across the road.
 - **Alligator crack** (D20): a connected network of cracks over part of the pavement or the whole width.
 
-Do **not** label: potholes (they are another class), patches, construction joints and their cracks (RDD2018 kept these as separate classes that RDD2022 does not use), road markings, shadows, stains, curbs, or anything off the road surface.
+Do **not** label: **block cracking** (cracks forming a pattern of roughly rectangular blocks; the Ecuador dataset labels it as its own class, and the registered class mapping leaves it out of the crack classes), potholes (they are another class), patches, construction joints and their cracks (RDD2018 kept these as separate classes that RDD2022 does not use), road markings, shadows, stains, curbs, or anything off the road surface.
 
 ## How to draw the boxes
 
