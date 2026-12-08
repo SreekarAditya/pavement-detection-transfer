@@ -1,0 +1,20 @@
+{
+  "network": "EcuPDD (Ecuador)",
+  "collection": "ecupdd",
+  "detector": "yolo12m_seed0",
+  "class_set": "crack",
+  "class_set_text": "merged cracks (longitudinal, transverse and alligator cracks as one class)",
+  "k_alerts_per_100_images": 136.69,
+  "requirements": [
+    {"r0": 0.33, "source": "AASHTO R 85 level 0.33, applied to merged-crack recall as a stated assumption (design of record, Section 3)"},
+    {"r0": 0.60, "source": "AASHTO R 85 level 0.60, applied to merged-crack recall as a stated assumption (design of record, Section 3)"},
+    {"r0": 0.85, "source": "AASHTO R 85 level 0.85, applied to merged-crack recall as a stated assumption (design of record, Section 3)"}
+  ],
+  "seed_keys": ["pilot", "yolo12m_seed0", "ecupdd", "crack"],
+  "shared_images": 50,
+  "reference_auditor_for_shared_images": "A",
+  "assignment_after_shared": "positions 50, 52, ... to auditor A; positions 51, 53, ... to auditor B",
+  "trial_images": 10,
+  "trial_positions": "the last 10 positions of the drawing order, which the audit can never reach (cap 20%)",
+  "image_archive": "07_external_data/EcuPDD/EPDD.zip"
+}

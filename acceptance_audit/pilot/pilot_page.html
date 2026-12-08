@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Crack audit</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;margin:0;background:#f4f4f2;color:#222}
+header{display:flex;gap:16px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid #ddd;flex-wrap:wrap}
+header b{font-size:15px} .pill{padding:3px 9px;border-radius:10px;background:#eef;font-size:13px}
+button{font-size:14px;padding:6px 12px;border:1px solid #888;border-radius:5px;background:#fff;cursor:pointer}
+button.main{background:#0b3c8c;color:#fff;border-color:#0b3c8c} button:disabled{opacity:.4}
+#wrap{display:flex;justify-content:center;padding:10px} canvas{background:#000;cursor:crosshair;max-width:100%}
+#msg{padding:30px;font-size:17px;text-align:center} #start{padding:40px;text-align:center}
+#help{font-size:12px;color:#555;padding:0 14px 10px}
+</style></head><body>
+<div id="start">
+  <h2>Crack audit</h2>
+  <p>Draw a box around every crack you see (longitudinal, transverse or alligator), following the written instructions.<br>Potholes are not labeled in this audit.</p>
+  <p><button onclick="go('A','audit')">I am auditor A</button> &nbsp; <button onclick="go('B','audit')">I am auditor B</button></p>
+  <p style="margin-top:30px;color:#666">Trial run (10 practice images, not part of the audit):<br>
+  <button onclick="go('A','trial')">Trial as A</button> &nbsp; <button onclick="go('B','trial')">Trial as B</button></p>
+</div>
+<div id="app" style="display:none">
+<header><b id="who"></b><span class="pill" id="count"></span><span class="pill" id="shared" style="display:none">shared image</span>
+<span class="pill" id="boxes">0 boxes</span><span class="pill" id="timer">0 s</span>
+<button onclick="undo()">Undo box (Z)</button><button onclick="clearAll()">Clear all</button>
+<button id="pause" onclick="togglePause()">Pause (P)</button>
+<button class="main" id="save" onclick="save()">Save and next (Enter)</button></header>
+<div id="help">Drag to draw a box. Draw one box per crack; for alligator cracking draw one box around the cracked area. If there is no crack, press Save with no boxes. The timer stops while paused.</div>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<div id="msg" style="display:none"></div>
+</div>
+<script>
+let AUD=null, MODE=null, POS=null, img=new Image(), boxes=[], drag=null, scale=1, t0=0, paused=0, pauseStart=null, tick=null;
+const cv=document.getElementById('cv'), cx=cv.getContext('2d');
+function go(a,m){AUD=a;MODE=m;document.getElementById('start').style.display='none';document.getElementById('app').style.display='block';
+ document.getElementById('who').textContent='Auditor '+a+(m==='trial'?' — TRIAL':'');next();}
+async function next(){
+ const r=await (await fetch(`/api/next?auditor=${AUD}&mode=${MODE}`)).json();
+ const msg=document.getElementById('msg');
+ if(r.done||r.pos===undefined){cv.style.display='none';msg.style.display='block';
+   msg.innerHTML=(r.message||'')+'<br><br><button onclick="next()">Refresh</button>';document.getElementById('save').disabled=true;return;}
+ msg.style.display='none';cv.style.display='block';document.getElementById('save').disabled=false;
+ POS=r.pos;boxes=[];paused=0;pauseStart=null;
+ document.getElementById('count').textContent=MODE==='trial'?`image ${r.count} of ${r.of}`:`image ${r.count} in your queue`;
+ document.getElementById('shared').style.display=r.shared?'inline':'none';
+ img=new Image();img.onload=()=>{fit();t0=performance.now();draw();clearInterval(tick);tick=setInterval(showTime,500);};
+ img.src=`/img?pos=${POS}&t=${Date.now()}`;
+}
+function fit(){const W=window.innerWidth-30,H=window.innerHeight-110;scale=Math.min(W/img.naturalWidth,H/img.naturalHeight,1.6);
+ cv.width=Math.round(img.naturalWidth*scale);cv.height=Math.round(img.naturalHeight*scale);}
+function secs(){const now=performance.now();return (now-t0-paused-(pauseStart?now-pauseStart:0))/1000;}
+function showTime(){document.getElementById('timer').textContent=Math.round(secs())+' s';}
+function draw(){cx.drawImage(img,0,0,cv.width,cv.height);cx.lineWidth=2;
+ for(const b of boxes){cx.strokeStyle='#ffd400';cx.strokeRect(b[0]*scale,b[1]*scale,(b[2]-b[0])*scale,(b[3]-b[1])*scale);}
+ if(drag){cx.strokeStyle='#00e0ff';cx.strokeRect(drag.x0,drag.y0,drag.x1-drag.x0,drag.y1-drag.y0);}
+ document.getElementById('boxes').textContent=boxes.length+(boxes.length===1?' box':' boxes');
+ if(pauseStart){cx.fillStyle='rgba(0,0,0,.85)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#fff';cx.font='28px sans-serif';cx.fillText('Paused',20,50);}}
+function pt(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+cv.onmousedown=e=>{if(pauseStart)return;const [x,y]=pt(e);drag={x0:x,y0:y,x1:x,y1:y};};
+cv.onmousemove=e=>{if(!drag)return;const [x,y]=pt(e);drag.x1=x;drag.y1=y;draw();};
+window.onmouseup=e=>{if(!drag)return;const d=drag;drag=null;
+ const x1=Math.min(d.x0,d.x1)/scale,y1=Math.min(d.y0,d.y1)/scale,x2=Math.max(d.x0,d.x1)/scale,y2=Math.max(d.y0,d.y1)/scale;
+ const cl=(v,m)=>Math.max(0,Math.min(m,v));
+ if((x2-x1)*scale>4&&(y2-y1)*scale>4)boxes.push([cl(x1,img.naturalWidth),cl(y1,img.naturalHeight),cl(x2,img.naturalWidth),cl(y2,img.naturalHeight)]);draw();};
+function undo(){boxes.pop();draw();} function clearAll(){if(confirm('Remove all boxes on this image?')){boxes=[];draw();}}
+function togglePause(){if(pauseStart){paused+=performance.now()-pauseStart;pauseStart=null;document.getElementById('pause').textContent='Pause (P)';}
+ else{pauseStart=performance.now();document.getElementById('pause').textContent='Resume (P)';}draw();}
+async function save(){if(POS===null||pauseStart)return;const s=secs();document.getElementById('save').disabled=true;
+ const r=await fetch('/api/label',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({auditor:AUD,mode:MODE,pos:POS,boxes:boxes.map(b=>b.map(v=>Math.round(v*10)/10)),seconds:s,paused_seconds:paused/1000,
+  image_size:[img.naturalWidth,img.naturalHeight]})});
+ if(!r.ok){alert('Not saved: '+(await r.text()));document.getElementById('save').disabled=false;return;} POS=null;next();}
+window.onkeydown=e=>{if(document.getElementById('app').style.display==='none')return;
+ if(e.key==='Enter'){e.preventDefault();save();} else if(e.key==='z'||e.key==='Z'||e.key==='Backspace'){e.preventDefault();undo();}
+ else if(e.key==='p'||e.key==='P'){togglePause();} else if(e.key==='Escape'){drag=null;draw();}};
+window.onresize=()=>{if(img.naturalWidth){fit();draw();}};
+</script></body></html>
